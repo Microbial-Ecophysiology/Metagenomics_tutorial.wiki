@@ -4,11 +4,11 @@ However, you now have to find the pieces, which fit together. The pieces are cal
 
 There have been heuristic kmer-approaches using Hamiltonian paths (not going into too much detail here), but they weren't really working. Kmers were used as vertexes and the goal was to connect kmer1 with kmer2 with kmer3 and so on, so that each of this kmers was used only once in a sequence. 
 
-![Hamiltonian path](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/Hamiltonian%20path.png)
+![Hamiltonian path](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/Hamiltonian%20path.png)
 
 This could be a possible path, but you might have already seen:
 
-![Hamiltonian2](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/Hamiltonian2.png)
+![Hamiltonian2](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/Hamiltonian2.png)
 
 there are also other possibilities. So, at most of the vertexes, there are also other options to continue to the next and this makes computation kind of impossible. 
 
@@ -16,33 +16,33 @@ A new idea was coming from Nicolaas Govert de Bruijn, a dutch Mathematician. He 
 
 You now use kmers not as vertexes but as edges.
 
-![Eulerian1a](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/Eulerian1a.png)
+![Eulerian1a](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/Eulerian1a.png)
 
-![Eulerian1b](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/Eulerian1b.png)
+![Eulerian1b](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/Eulerian1b.png)
 
 If you are calculating your sequence with 3-mers, you then would use 2-mers as vertices, with one 2-mer being the Prefix of a 3-mer and one 2-mer being the Sufix of a 3-mer (e.g. 3-mer=TAA, then TA is the prefix and AA the sufix).
 
-![Eulerian2b](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/Eulerian2b.jpg)
+![Eulerian2b](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/Eulerian2b.jpg)
 
 The next step is to build De Bruijn graphs, starting at a linear sequence. Identical vertices are joined until you end with the actual de Bruijn graph.
 
-![DeBruijn1](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn1.png)
+![DeBruijn1](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijn1.png)
 
-![DeBruijn1a](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn1a.png)
+![DeBruijn1a](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijn1a.png)
 
-![DeBruijngraph2](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijngraph2.png)
+![DeBruijngraph2](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijngraph2.png)
 
-![DeBruij3](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn3.png)
+![DeBruij3](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijn3.png)
 
-![DeBruijn4](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn4.png)
+![DeBruijn4](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijn4.png)
 
-![DeBruijn5](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn5.png)
+![DeBruijn5](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijn5.png)
 
-![DeBruijn6](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn6.png)
+![DeBruijn6](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijn6.png)
 
-![DeBruijn7](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn7.png)
+![DeBruijn7](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijn7.png)
 
-![DeBruijn8](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn8.png)
+![DeBruijn8](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijn8.png)
 
 ![DeBruijn9](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijn9.png)
 
@@ -52,7 +52,7 @@ When looking at the actual de Bruijn graph you can see, that there are actually 
 
 When doing your de novo assembly the program you use looks for overlapping regions on your reads to create contigs. These contigs then build different Eulerian paths. These contigs are further combined to build scaffolds. 
 
-![DeBruijnContig](https://github.com/Microbial-Ecophysiology/Metagenomics_Tutorial/blob/master/Images/DeBruijnContig.png)
+![DeBruijnContig](https://github.com/Microbial-Ecophysiology/Metagenomics_tutorial/blob/master/Images/DeBruijnContig.png)
 
 For understanding: What assemblers are doing is basically combining a set of sequences which best approximate the original sequenced material.
 
